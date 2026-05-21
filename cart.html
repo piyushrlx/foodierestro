@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Shopping Cart - FoodieRestro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cart-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        @media (max-width: 768px) {
+            .cart-mobile-card {
+                border: 1px solid #ddd;
+                border-radius: 12px;
+                padding: 1rem;
+                margin-bottom: 1rem;
+                background: white;
+            }
+            .cart-mobile-img {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+            .desktop-table {
+                display: none;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-view {
+                display: none;
+            }
+        }
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #dee2e6;
+            background: white;
+        }
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-utensils me-2"></i>FoodieRestro</a>
+            <a href="menu.html" class="btn btn-outline-light"><i class="fas fa-arrow-left me-1"></i> Back to Menu</a>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <h1 class="text-center mb-4"><i class="fas fa-shopping-cart text-danger"></i> Your Cart</h1>
+
+        <!-- Desktop Table View -->
+        <div class="desktop-table">
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-dark">
+                                <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                <tr><td colspan="5" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Card View -->
+        <div id="cartMobileContainer" class="mobile-view"></div>
+
+        <!-- Order Summary -->
+        <div class="row mt-4">
+            <div class="col-md-6 mx-auto">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Order Summary</h5>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Charge:</span>
+                            <span>₹40</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong id="totalAmount">₹0</strong>
+                        </div>
+                        <a href="checkout.php" class="btn btn-danger w-100"><i class="fas fa-credit-card me-2"></i>Proceed to Checkout</a>
+                        <a href="menu.html" class="btn btn-outline-secondary w-100 mt-2"><i class="fas fa-utensils me-2"></i>Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadCart() {
+            try {
+                const response = await fetch('api/get-cart.php');
+                if (response.status === 401) {
+                    alert('Please login first');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                const result = await response.json();
+                if (result.success && result.items.length > 0) {
+                    displayDesktopCart(result.items);
+                    displayMobileCart(result.items);
+                    updateTotals(result.items, result.total);
+                } else {
+                    showEmptyCart();
+                }
+            } catch(e) {
+                showEmptyCart();
+            }
+        }
+
+        function displayDesktopCart(items) {
+            const tbody = document.getElementById('cartTableBody');
+            tbody.innerHTML = items.map(item => `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="uploads/${item.image_url || 'default.jpg'}" class="cart-img me-3" onerror="this.src='uploads/default.jpg'">
+                            <strong>${item.name}</strong>
+                        </div>
+                    </td>
+                    <td>₹${item.price}</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                            <span class="mx-2 fw-bold" id="qty-${item.id}">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                        </div>
+                    </td>
+                    <td>₹${item.price * item.quantity}</td>
+                    <td><button class="btn btn-sm btn-outline-danger" onclick="removeItem(${item.id})"><i class="fas fa-trash-alt"></i></button></td>
+                </tr>
+            `).join('');
+        }
+
+        function displayMobileCart(items) {
+            const container = document.getElementById('cartMobileContainer');
+            container.innerHTML = items.map(item => `
+                <div class="cart-mobile-card">
+                    <div class="d-flex">
+                        <img src="uploads/${item.image_url || 'default.jpg'}" class="cart-mobile-img me-3" onerror="this.src='uploads/default.jpg'">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">${item.name}</h6>
+                            <p class="text-muted small mb-2">₹${item.price} each</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                    <span class="mx-2 fw-bold">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                </div>
+                                <strong>₹${item.price * item.quantity}</strong>
+                                <button class="btn btn-sm btn-danger" onclick="removeItem(${item.id})"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showEmptyCart() {
+            const emptyHtml = `
+                <div class="alert alert-info text-center py-5">
+                    <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                    <h4>Your cart is empty</h4>
+                    <p>Looks like you haven't added any items yet.</p>
+                    <a href="menu.html" class="btn btn-danger mt-2">Browse Menu →</a>
+                </div>
+            `;
+            document.getElementById('cartTableBody').innerHTML = `<tr><td colspan="5">${emptyHtml}</td></tr>`;
+            document.getElementById('cartMobileContainer').innerHTML = emptyHtml;
+            updateTotals([], 0);
+        }
+
+        function updateTotals(items, subtotal) {
+            const delivery = items.length > 0 ? 40 : 0;
+            const total = subtotal + delivery;
+            document.getElementById('subtotal').textContent = `₹${subtotal}`;
+            document.getElementById('totalAmount').textContent = `₹${total}`;
+        }
+
+        async function updateQuantity(id, newQty) {
+            if (newQty < 1) {
+                await removeItem(id);
+                return;
+            }
+            try {
+                await fetch('api/update-cart.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cart_id: id, quantity: newQty })
+                });
+                loadCart();
+                updateCartCount();
+            } catch(e) {}
+        }
+
+        async function removeItem(id) {
+            try {
+                await fetch('api/remove-from-cart.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cart_id: id })
+                });
+                loadCart();
+                updateCartCount();
+            } catch(e) {}
+        }
+
+        async function updateCartCount() {
+            try {
+                const res = await fetch('api/get-cart.php');
+                if (res.status === 401) return;
+                const result = await res.json();
+                if (result.success) {
+                    const total = result.items.reduce((sum, item) => sum + item.quantity, 0);
+                    const cartCountEl = document.getElementById('cartCount');
+                    if (cartCountEl) cartCountEl.textContent = total;
+                }
+            } catch(e) {}
+        }
+
+        loadCart();
+    </script>
+</body>
+</html>

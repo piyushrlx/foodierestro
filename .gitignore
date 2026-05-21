@@ -1,0 +1,12 @@
+/uploads/
+/uploads-backup/
+/backup/
+/backups/
+
+*.sql
+
+.env
+
+api/config.php
+
+node_modules/

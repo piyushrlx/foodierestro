@@ -1,0 +1,372 @@
+.btn-premium{
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--gold),
+    var(--gold-light)
+    );
+
+    color:#000;
+    border:none;
+
+    padding:
+    12px 24px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:
+    var(--transition);
+}
+
+.btn-premium:hover{
+
+    transform:
+    translateY(-5px);
+
+    box-shadow:
+    var(--shadow);
+}
+
+.section-title{
+
+    font-size:3rem;
+
+    text-align:center;
+
+    margin-bottom:50px;
+}
+
+.glass-card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    backdrop-filter:
+    blur(10px);
+
+    border-radius:
+    var(--radius);
+
+    overflow:hidden;
+}
+/* =========================
+   PREMIUM MENU CARDS
+========================= */
+
+.menu-card{
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+    );
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:
+    24px;
+
+    overflow:hidden;
+
+    transition:
+    all 0.4s ease;
+
+    backdrop-filter:
+    blur(12px);
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.3);
+
+    height:100%;
+}
+.menu-card:hover{
+
+    transform:
+    translateY(-15px) scale(1.02);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,0.5);
+
+    border-color:
+    rgba(200,169,107,0.4);
+}
+.menu-card-img{
+
+    overflow:hidden;
+
+    height:220px;
+}
+
+.menu-card-img img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:
+    transform 0.5s ease;
+}
+
+.menu-card:hover img{
+
+    transform:
+    scale(1.08);
+}
+
+
+.menu-card-body{
+
+    padding:30px;
+}
+.menu-title{
+
+    font-size:1.7rem;
+
+    margin-bottom:15px;
+
+    color:var(--white);
+}
+.menu-description{
+
+    color:var(--gray);
+
+    margin-bottom:20px;
+
+    line-height:1.6;
+}
+
+.menu-price{
+
+    color:var(--gold);
+
+    font-size:1.4rem;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+}
+#menuContainer{
+
+    margin-top:60px;
+}
+/* =========================
+   PREMIUM NAVBAR
+========================= */
+
+.navbar{
+
+    background:
+    rgba(15,15,15,0.95) !important;
+
+    backdrop-filter:
+    blur(10px);
+
+    padding:
+    18px 0;
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.05);
+}
+
+.navbar-brand{
+
+    font-size:1.8rem;
+
+    font-weight:700;
+
+    color:var(--gold) !important;
+
+    font-family:
+    'Playfair Display',serif;
+}
+
+.navbar .btn{
+
+    border-radius:12px;
+
+    padding:
+    8px 18px;
+
+    transition:
+    var(--transition);
+
+    border:
+    1px solid rgba(255,255,255,0.2);
+}
+
+.navbar .btn:hover{
+
+    background:
+    var(--gold);
+
+    color:#000 !important;
+
+    border-color:
+    var(--gold);
+
+    transform:
+    translateY(-2px);
+}
+/* =========================
+   QUANTITY CONTROLS
+========================= */
+
+.quantity-controller{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:10px;
+}
+
+.qty-btn{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--gold);
+
+    color:#000;
+
+    font-size:1.2rem;
+
+    font-weight:bold;
+
+    transition:var(--transition);
+}
+
+.qty-btn:hover{
+
+    transform:scale(1.1);
+
+    background:var(--gold-light);
+}
+
+.qty-number{
+
+    font-size:1.2rem;
+
+    font-weight:600;
+
+    min-width:20px;
+
+    text-align:center;
+}
+/* =========================
+   FLOATING CART
+========================= */
+
+.floating-cart-box{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:320px;
+
+    background:
+    rgba(18,18,18,0.95);
+
+    backdrop-filter:
+    blur(16px);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:24px;
+
+    padding:22px;
+
+    z-index:9999;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,0.5);
+
+    transition:
+    all 0.3s ease;
+}
+
+.floating-cart-box:hover{
+
+    transform:
+    translateY(-5px);
+}
+
+.floating-cart-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+
+    color:var(--gold);
+
+    font-size:1.1rem;
+
+    font-weight:700;
+}
+
+.floating-cart-total{
+
+    font-size:1.5rem;
+
+    font-weight:700;
+
+    color:var(--white);
+
+    margin-bottom:20px;
+}
+
+.floating-cart-btn{
+
+    display:block;
+
+    width:100%;
+
+    text-align:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    var(--gold),
+    var(--gold-light)
+    );
+
+    color:#000;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    font-weight:700;
+
+    transition:
+    all 0.3s ease;
+}
+
+.floating-cart-btn:hover{
+
+    transform:
+    scale(1.03);
+
+    color:#000;
+}

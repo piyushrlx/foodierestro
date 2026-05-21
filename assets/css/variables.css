@@ -1,0 +1,21 @@
+:root {
+
+  --bg-dark: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+
+  --gold: #c8a96b;
+  --gold-light: #e6c78b;
+
+  --white: #f5f5f5;
+  --gray: #999999;
+
+  --accent: #e63946;
+
+  --shadow:
+    0 20px 40px rgba(0,0,0,0.3);
+
+  --transition:
+    all 0.3s ease;
+
+  --radius: 20px;
+}

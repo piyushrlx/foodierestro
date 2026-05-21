@@ -1,0 +1,29 @@
+.fade-up{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+    transition:
+    all 0.8s ease;
+}
+.fade-up.show{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+}
+
+.hover-lift{
+
+    transition:
+    var(--transition);
+}
+
+.hover-lift:hover{
+
+    transform:
+    translateY(-10px);
+}
